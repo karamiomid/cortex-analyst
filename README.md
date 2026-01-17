@@ -1,56 +1,43 @@
-# Project Name
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Snowflake_Logo.svg" alt="Snowflake" width="140" />
+</p>
 
-> One-liner: what this project does and who it’s for.
+<h1 align="center">Cortex Starter: Analysis on SNOWFLAKE_SAMPLE_DATA</h1>
 
-[![CI](https://img.shields.io/badge/CI-passing-brightgreen)](#)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0-orange.svg)](#)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+<p align="center">
+  A hands-on starter repo to learn <b>Snowflake Cortex</b> (LLM functions + Cortex Analyst) using the built-in <code>SNOWFLAKE_SAMPLE_DATA</code> — no data loading required.
+</p>
 
-📌 **Highlights**
-- ✅ Benefit #1 (e.g., “Fast setup in < 5 minutes”)
-- ✅ Benefit #2 (e.g., “Production-ready structure + CI”)
-- ✅ Benefit #3 (e.g., “Clear data contracts + tests”)
-
----
-
-## Table of Contents
-- [Why](#why)
-- [What’s Included](#whats-included)
-- [Quickstart](#quickstart)
-- [Usage](#usage)
-- [Architecture](#architecture)
-- [Configuration](#configuration)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
+<p align="center">
+  <img src="https://img.shields.io/badge/Snowflake-Cortex-29B5E8?logo=snowflake&logoColor=white" />
+  <img src="https://img.shields.io/badge/Sample%20Data-SNOWFLAKE__SAMPLE__DATA-6c757d" />
+  <img src="https://img.shields.io/badge/SQL-Ready-success" />
+</p>
 
 ---
 
-## Why
-Explain the problem in 2–4 lines.
-
-**Example**
-Many teams struggle with ___ because ___. This project solves that by ___.
-
----
-
-## What’s Included
-- Feature / module 1
-- Feature / module 2
-- Feature / module 3
-
-**Tech Stack**
-- Language: ___
-- Framework: ___
-- Storage: ___
-- CI: ___
+## What you’ll learn
+- ✅ Use **Cortex AI SQL functions** (`COMPLETE`, `SUMMARIZE`, `TRANSLATE`, etc.) on real text and results
+- ✅ Build a **Cortex Analyst** semantic model (YAML) over TPC-H tables
+- ✅ Ask natural language questions → get generated SQL → run and validate results
 
 ---
 
-## Quickstart
+## Prerequisites
+- A Snowflake account with access to **Snowflake Cortex** features
+- Access to the shared database **SNOWFLAKE_SAMPLE_DATA** (read-only)  
+  Docs: Snowflake sample DB is provided as `SNOWFLAKE_SAMPLE_DATA`.  
+- Optional: Snowsight access to Cortex Analyst UI / Streamlit in Snowflake
 
-### 1) Clone
-```bash
-git clone https://github.com/<you>/<repo>.git
-cd <repo>
+References:
+- Sample DB: https://docs.snowflake.com/en/user-guide/sample-data-using
+- Cortex AI SQL: https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql
+- Cortex Analyst: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst
+
+---
+
+## Quickstart (5 minutes)
+
+### 1) Confirm sample data exists
+```sql
+SHOW DATABASES LIKE 'SNOWFLAKE_SAMPLE_DATA';
