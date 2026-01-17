@@ -17,7 +17,7 @@
 
 ---
 
-## Overview
+## 📌 Overview
 
 This repository is an **educational starter project** that demonstrates how to use
 **Snowflake Cortex** for:
@@ -36,7 +36,7 @@ This means you can start immediately — **no ingestion, no modeling, no setup o
 
 ---
 
-## What you’ll learn
+## 🎯 What you’ll learn
 
 - How to run **Cortex AI SQL functions** such as:
   - `COMPLETE`
@@ -48,7 +48,7 @@ This means you can start immediately — **no ingestion, no modeling, no setup o
 
 ---
 
-## Prerequisites
+## ✅ Prerequisites
 
 - A Snowflake account with access to **Snowflake Cortex**
 - Access to the shared database `SNOWFLAKE_SAMPLE_DATA`
@@ -60,7 +60,7 @@ This means you can start immediately — **no ingestion, no modeling, no setup o
 
 ---
 
-## Session setup (run once)
+## ⚙️ Session setup (run once)
 
 Snowflake does not automatically set database or schema context.
 Before running the examples, set your session context:
@@ -73,7 +73,7 @@ USE SCHEMA TPCH_SF1;
 
 ---
 
-## Repository structure
+## 🗂 Repository structure
 
 ```text
 .
@@ -91,7 +91,7 @@ USE SCHEMA TPCH_SF1;
 
 ---
 
-## **Part 1 — Cortex AI SQL (LLM functions)**
+## 🤖 **Part 1 — Cortex AI SQL (LLM functions)**
 
 Snowflake Cortex provides AI capabilities directly inside SQL.
 
@@ -147,7 +147,7 @@ FROM metrics;
 
 ---
 
-## **Part 2 — Cortex Analyst (Natural language → SQL)**
+## 🧠 **Part 2 — Cortex Analyst (Natural language → SQL)**
 
 Cortex Analyst allows business users to ask questions in natural language.
 It relies on a **semantic model** defined in YAML.
@@ -201,7 +201,7 @@ Cortex Analyst will generate SQL, execute it, and return results you can validat
 
 ---
 
-## Why use SNOWFLAKE_SAMPLE_DATA?
+## ❄️ Why use SNOWFLAKE_SAMPLE_DATA?
 
 - ✅ No ingestion required  
 - ✅ Consistent schema across accounts  
