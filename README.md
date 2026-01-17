@@ -189,7 +189,7 @@ This project is licensed under the MIT License.
 See the LICENSE file for details.
 
 Disclaimer
-Snowflake is a registered trademark of Snowflake Inc..
+Snowflake is a registered trademark of Snowflake Inc.
 This project is an independent, community-driven educational resource and is not affiliated with or endorsed by Snowflake.
 
 Contributing
@@ -197,21 +197,3 @@ Contributions, improvements, and suggestions are welcome.
 Feel free to fork the repo and open a pull request.
 
 Happy querying ❄️
-
-
-
----
-
-### Next optional upgrades (if you want ⭐⭐ polish)
-- Add **screenshots** of Cortex Analyst in action
-- Add a **“Verified questions”** section
-- Add a small **Streamlit in Snowflake** demo
-- Add GitHub Actions for SQL linting
-
-If you want, I can:
-- Refine the **repo name**
-- Generate the **SQL files**
-- Polish the **semantic model**
-- Or adapt this README to your **personal branding style**
-
-Just tell me 👍
