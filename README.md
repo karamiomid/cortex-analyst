@@ -89,23 +89,24 @@ Snowflake Cortex provides AI capabilities directly inside SQL.
 
 Example: Summarize query results
 
-WITH revenue_by_customer AS (
-  SELECT
-    c.c_name,
-    SUM(o.o_totalprice) AS total_revenue
-  FROM customer c
-  JOIN orders o
-    ON c.c_custkey = o.o_custkey
-  GROUP BY 1
-  ORDER BY total_revenue DESC
-  LIMIT 10
-)
-SELECT SNOWFLAKE.CORTEX.SUMMARIZE(
-  LISTAGG(
-    c_name || ' generated revenue of ' || total_revenue,
-    '; '
-  )
-) AS summary;
+    WITH revenue_by_customer AS (
+    SELECT
+      c.c_name,
+      SUM(o.o_totalprice) AS total_revenue
+    FROM customer c
+    JOIN orders o
+      ON c.c_custkey = o.o_custkey
+    GROUP BY 1
+    ORDER BY total_revenue DESC
+    LIMIT 10
+    )
+    SELECT SNOWFLAKE.CORTEX.SUMMARIZE(
+      LISTAGG(
+        c_name || ' generated revenue of ' || total_revenue,
+        '; '
+      )
+    ) AS summary;
+
 
 
 This query:
