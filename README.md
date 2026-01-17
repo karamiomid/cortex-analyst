@@ -88,7 +88,7 @@ Before running the examples, set your session context:
 Snowflake Cortex provides AI capabilities directly inside SQL.
 
 Example: Summarize query results
-
+```sql
     WITH revenue_by_customer AS (
     SELECT
       c.c_name,
