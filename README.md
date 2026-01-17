@@ -28,7 +28,9 @@ This repository is an **educational starter project** that demonstrates how to u
 
 All examples use the shared database:
 
-    SNOWFLAKE_SAMPLE_DATA.TPCH_SF1
+```
+SNOWFLAKE_SAMPLE_DATA.TPCH_SF1
+```
 
 This means you can start immediately — **no ingestion, no modeling, no setup overhead**.
 
@@ -36,7 +38,9 @@ This means you can start immediately — **no ingestion, no modeling, no setup o
 
 ## What you’ll learn
 
-- How to run **Cortex AI SQL functions** such as `COMPLETE` and `SUMMARIZE`
+- How to run **Cortex AI SQL functions** such as:
+  - `COMPLETE`
+  - `SUMMARIZE`
 - How to generate analytical insights directly from SQL
 - How to define a **semantic model (YAML)** for Cortex Analyst
 - How Cortex Analyst converts **natural language questions into SQL**
@@ -51,8 +55,8 @@ This means you can start immediately — **no ingestion, no modeling, no setup o
 - A virtual warehouse you can use for queries
 - Snowsight access (recommended)
 
-ℹ️ `SNOWFLAKE_SAMPLE_DATA` is a read-only database provided by Snowflake and is available
-in most Snowflake accounts by default.
+> ℹ️ `SNOWFLAKE_SAMPLE_DATA` is a read-only database provided by Snowflake and is available
+> in most Snowflake accounts by default.
 
 ---
 
@@ -61,25 +65,29 @@ in most Snowflake accounts by default.
 Snowflake does not automatically set database or schema context.
 Before running the examples, set your session context:
 
-    USE WAREHOUSE <YOUR_WAREHOUSE>;
-    USE DATABASE SNOWFLAKE_SAMPLE_DATA;
-    USE SCHEMA TPCH_SF1;
+```sql
+USE WAREHOUSE <YOUR_WAREHOUSE>;
+USE DATABASE SNOWFLAKE_SAMPLE_DATA;
+USE SCHEMA TPCH_SF1;
+```
 
 ---
 
 ## Repository structure
 
-    .
-    ├── README.md
-    ├── LICENSE
-    ├── sql/
-    │   ├── 00_setup.sql
-    │   ├── 10_cortex_ai_sql.sql
-    │   └── 20_cortex_analyst_queries.sql
-    ├── semantic_models/
-    │   └── tpch_orders.yaml
-    └── docs/
-        └── screenshots/
+```text
+.
+├── README.md
+├── LICENSE
+├── sql/
+│   ├── 00_setup.sql
+│   ├── 10_cortex_ai_sql.sql
+│   └── 20_cortex_analyst_queries.sql
+├── semantic_models/
+│   └── tpch_orders.yaml
+└── docs/
+    └── screenshots/
+```
 
 ---
 
@@ -87,51 +95,55 @@ Before running the examples, set your session context:
 
 Snowflake Cortex provides AI capabilities directly inside SQL.
 
-Example: Summarize query results
+### Example: Summarize query results
+
 ```sql
-    WITH revenue_by_customer AS (
-    SELECT
-      c.c_name,
-      SUM(o.o_totalprice) AS total_revenue
-    FROM customer c
-    JOIN orders o
-      ON c.c_custkey = o.o_custkey
-    GROUP BY 1
-    ORDER BY total_revenue DESC
-    LIMIT 10
-    )
-    SELECT SNOWFLAKE.CORTEX.SUMMARIZE(
-      LISTAGG(
-        c_name || ' generated revenue of ' || total_revenue,
-        '; '
-      )
-    ) AS summary;
-
-
+WITH revenue_by_customer AS (
+  SELECT
+    c.c_name,
+    SUM(o.o_totalprice) AS total_revenue
+  FROM customer c
+  JOIN orders o
+    ON c.c_custkey = o.o_custkey
+  GROUP BY 1
+  ORDER BY total_revenue DESC
+  LIMIT 10
+)
+SELECT SNOWFLAKE.CORTEX.SUMMARIZE(
+  LISTAGG(
+    c_name || ' generated revenue of ' || total_revenue,
+    '; '
+  )
+) AS summary;
+```
 
 This query:
 - Calculates top customers by revenue  
 - Feeds the result into Cortex  
 - Returns a natural-language summary  
 
-Example: Generate analytical insights
+---
 
-    WITH metrics AS (
-      SELECT
-        AVG(o_totalprice) AS avg_order_value,
-        COUNT(*) AS order_count
-      FROM orders
-    )
-    SELECT SNOWFLAKE.CORTEX.COMPLETE(
-      'llama3.1-8b',
-      ARRAY_CONSTRUCT(
-        'You are a data analyst.',
-        'Generate 3 insights using these metrics:',
-        'Average order value = ' || avg_order_value,
-        'Order count = ' || order_count
-      )
-    ) AS insights
-    FROM metrics;
+### Example: Generate analytical insights
+
+```sql
+WITH metrics AS (
+  SELECT
+    AVG(o_totalprice) AS avg_order_value,
+    COUNT(*) AS order_count
+  FROM orders
+)
+SELECT SNOWFLAKE.CORTEX.COMPLETE(
+  'llama3.1-8b',
+  ARRAY_CONSTRUCT(
+    'You are a data analyst.',
+    'Generate 3 insights using these metrics:',
+    'Average order value = ' || avg_order_value,
+    'Order count = ' || order_count
+  )
+) AS insights
+FROM metrics;
+```
 
 ---
 
@@ -140,23 +152,50 @@ Example: Generate analytical insights
 Cortex Analyst allows business users to ask questions in natural language.
 It relies on a **semantic model** defined in YAML.
 
-Semantic model used in this repo:
+### Semantic model
 
-    semantic_models/tpch_orders.yaml
+```yaml
+name: tpch_orders
+version: 1
+description: Semantic model for TPCH_SF1 orders analytics
 
-It defines:
-- Business dimensions (order date, status, customer)
-- Measures (total revenue, order count)
-- Mappings to physical TPCH tables
+tables:
+  - name: ORDERS
+    fully_qualified_name: SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.ORDERS
+    description: Customer orders
 
-Using Cortex Analyst:
-- Upload the YAML file to a Snowflake stage
-- Open Snowsight → AI & ML → Cortex Analyst
-- Load the semantic model
-- Ask questions such as:
-  - Total revenue by month
-  - Top customers by total spend
-  - Average order value trend over time
+    dimensions:
+      - name: ORDER_DATE
+        expr: O_ORDERDATE
+        data_type: date
+
+      - name: ORDER_STATUS
+        expr: O_ORDERSTATUS
+        data_type: text
+
+    measures:
+      - name: TOTAL_REVENUE
+        expr: O_TOTALPRICE
+        agg: sum
+        data_type: number
+
+      - name: ORDER_COUNT
+        expr: O_ORDERKEY
+        agg: count_distinct
+        data_type: number
+```
+
+---
+
+### Using Cortex Analyst
+
+1. Upload the YAML file to a Snowflake stage  
+2. Open **Snowsight → AI & ML → Cortex Analyst**  
+3. Load the semantic model  
+4. Ask questions such as:
+   - “Total revenue by month”
+   - “Top customers by total spend”
+   - “Average order value trend over time”
 
 Cortex Analyst will generate SQL, execute it, and return results you can validate.
 
