@@ -212,21 +212,21 @@ This makes the repo easy to clone, easy to follow, and easy to reproduce.
 
 ---
 
-## **License**
+## 📄 **License**
 
 This project is licensed under the **MIT License**.  
 See the LICENSE file for details.
 
 ---
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 Snowflake is a registered trademark of Snowflake Inc.  
 This project is an independent, community-driven educational resource and is not affiliated with or endorsed by Snowflake.
 
 ---
 
-## Contributing
+## 🤝 Contributing
 
 Contributions, improvements, and suggestions are welcome.  
 Feel free to fork the repo and open a pull request.
