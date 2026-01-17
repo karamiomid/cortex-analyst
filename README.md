@@ -28,3 +28,75 @@ This repository is an **educational starter project** that demonstrates how to u
 
 All examples use the shared database:
 
+SNOWFLAKE_SAMPLE_DATA.TPCH_SF1
+
+This means you can start immediately — **no ingestion, no modeling, no setup overhead**.
+
+---
+
+## What you’ll learn
+
+- How to run **Cortex AI SQL functions** such as:
+  - `COMPLETE`
+  - `SUMMARIZE`
+- How to generate analytical insights directly from SQL
+- How to define a **semantic model (YAML)** for Cortex Analyst
+- How Cortex Analyst converts **natural language questions into SQL**
+- How to validate and interpret the generated SQL
+
+---
+
+## Prerequisites
+
+- A Snowflake account with access to **Snowflake Cortex**
+- Access to the shared database `SNOWFLAKE_SAMPLE_DATA`
+- A virtual warehouse you can use for queries
+- Snowsight access (recommended)
+
+> ℹ️ `SNOWFLAKE_SAMPLE_DATA` is a read-only database provided by Snowflake and is available
+> in most Snowflake accounts by default.
+
+---
+
+## Session setup (run once)
+
+Snowflake does not automatically set database or schema context.
+Before running the examples, set your session context:
+
+```sql
+USE WAREHOUSE <YOUR_WAREHOUSE>;
+USE DATABASE SNOWFLAKE_SAMPLE_DATA;
+USE SCHEMA TPCH_SF1;
+
+.
+├── README.md
+├── LICENSE
+├── sql/
+│   ├── 00_setup.sql
+│   ├── 10_cortex_ai_sql.sql
+│   └── 20_cortex_analyst_queries.sql
+├── semantic_models/
+│   └── tpch_orders.yaml
+└── docs/
+    └── screenshots/
+
+Part 1 — Cortex AI SQL (LLM functions)
+
+WITH revenue_by_customer AS (
+  SELECT
+    c.c_name,
+    SUM(o.o_totalprice) AS total_revenue
+  FROM customer c
+  JOIN orders o
+    ON c.c_custkey = o.o_custkey
+  GROUP BY 1
+  ORDER BY total_revenue DESC
+  LIMIT 10
+)
+SELECT SNOWFLAKE.CORTEX.SUMMARIZE(
+  LISTAGG(
+    c_name || ' generated revenue of ' || total_revenue,
+    '; '
+  )
+) AS summary;
+
