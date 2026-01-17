@@ -30,6 +30,7 @@ All examples use the shared database:
 
 SNOWFLAKE_SAMPLE_DATA.TPCH_SF1
 
+
 This means you can start immediately — **no ingestion, no modeling, no setup overhead**.
 
 ---
@@ -67,7 +68,7 @@ Before running the examples, set your session context:
 USE WAREHOUSE <YOUR_WAREHOUSE>;
 USE DATABASE SNOWFLAKE_SAMPLE_DATA;
 USE SCHEMA TPCH_SF1;
-
+Repository structure
 .
 ├── README.md
 ├── LICENSE
@@ -79,9 +80,10 @@ USE SCHEMA TPCH_SF1;
 │   └── tpch_orders.yaml
 └── docs/
     └── screenshots/
-
 Part 1 — Cortex AI SQL (LLM functions)
+Snowflake Cortex provides AI capabilities directly inside SQL.
 
+Example: Summarize query results
 WITH revenue_by_customer AS (
   SELECT
     c.c_name,
@@ -99,4 +101,117 @@ SELECT SNOWFLAKE.CORTEX.SUMMARIZE(
     '; '
   )
 ) AS summary;
+This query:
 
+Calculates top customers by revenue
+
+Feeds the result into Cortex
+
+Returns a natural-language summary
+
+Example: Generate analytical insights
+WITH metrics AS (
+  SELECT
+    AVG(o_totalprice) AS avg_order_value,
+    COUNT(*) AS order_count
+  FROM orders
+)
+SELECT SNOWFLAKE.CORTEX.COMPLETE(
+  'llama3.1-8b',
+  ARRAY_CONSTRUCT(
+    'You are a data analyst.',
+    'Generate 3 insights using these metrics:',
+    'Average order value = ' || avg_order_value,
+    'Order count = ' || order_count
+  )
+) AS insights
+FROM metrics;
+Part 2 — Cortex Analyst (Natural language → SQL)
+Cortex Analyst allows business users to ask questions in natural language.
+It relies on a semantic model defined in YAML.
+
+Semantic model
+This repo includes a starter semantic model:
+
+semantic_models/tpch_orders.yaml
+It defines:
+
+Business dimensions (order date, status, customer)
+
+Measures (total revenue, order count)
+
+Mappings to physical TPCH tables
+
+Using Cortex Analyst
+Upload the YAML file to a Snowflake stage
+
+Open Snowsight → AI & ML → Cortex Analyst
+
+Load the semantic model
+
+Ask questions such as:
+
+“Total revenue by month”
+
+“Top customers by total spend”
+
+“Average order value trend over time”
+
+Cortex Analyst will:
+
+Generate SQL
+
+Show the query
+
+Execute it
+
+Return results you can validate
+
+Why use SNOWFLAKE_SAMPLE_DATA?
+✅ No ingestion required
+
+✅ Consistent schema across accounts
+
+✅ Safe for demos and tutorials
+
+✅ Ideal for learning Cortex concepts
+
+This makes the repo:
+
+Easy to clone
+
+Easy to follow
+
+Easy to reproduce
+
+License
+This project is licensed under the MIT License.
+See the LICENSE file for details.
+
+Disclaimer
+Snowflake is a registered trademark of Snowflake Inc..
+This project is an independent, community-driven educational resource and is not affiliated with or endorsed by Snowflake.
+
+Contributing
+Contributions, improvements, and suggestions are welcome.
+Feel free to fork the repo and open a pull request.
+
+Happy querying ❄️
+
+
+
+---
+
+### Next optional upgrades (if you want ⭐⭐ polish)
+- Add **screenshots** of Cortex Analyst in action
+- Add a **“Verified questions”** section
+- Add a small **Streamlit in Snowflake** demo
+- Add GitHub Actions for SQL linting
+
+If you want, I can:
+- Refine the **repo name**
+- Generate the **SQL files**
+- Polish the **semantic model**
+- Or adapt this README to your **personal branding style**
+
+Just tell me 👍
