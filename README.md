@@ -147,7 +147,7 @@ FROM metrics;
 
 ---
 
-## 🧠 **Part 2 — Cortex Analyst (Natural language → SQL)**
+## 🤖 **Part 2 — Cortex Analyst (Natural language → SQL)**
 
 Cortex Analyst allows business users to ask questions in natural language.
 It relies on a **semantic model** defined in YAML.
