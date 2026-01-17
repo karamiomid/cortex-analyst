@@ -41,3 +41,6 @@ References:
 ### 1) Confirm sample data exists
 ```sql
 SHOW DATABASES LIKE 'SNOWFLAKE_SAMPLE_DATA';
+
+> Snowflake is a registered trademark of Snowflake Inc.
+> This project is an independent, community-driven educational resource.
